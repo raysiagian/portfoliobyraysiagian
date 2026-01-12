@@ -1,0 +1,378 @@
+html{
+    font-size: 100%;
+}
+
+body{
+    margin: 0;
+}
+
+html, body {
+  overflow-x: hidden; /* Hides the horizontal scrollbar */
+  width: 100%;        /* Ensures the elements don't exceed the viewport width */
+}
+
+h1, h3{
+    margin: 0;
+}
+
+
+.home-header{
+    height: 72px;
+    position: fixed;
+    background-color: transparent;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    background-color: #F8BF0F;
+    transition: background-color 0.3s ease;
+}
+
+.home-header .home-nav{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-header .home-nav ul{
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    list-style-type: none;
+    margin: 0px;
+    padding-inline-start: 0px;
+}
+
+.home-header .home-nav ul li{
+    font-size: 1.2rem;
+}
+
+.home-header.scrolled{
+    background-color: white;
+}
+
+.hero{
+    display: flex;
+    position: relative;
+    justify-content: center;
+    min-height: 100svh;
+    background-color: #F8BF0F;
+    overflow: hidden;
+}
+
+.hero .hero-image{
+    z-index: 50;
+    position: absolute;
+    bottom: 0;
+}
+
+.hero .hero-image img{
+    height: 500px;
+    width: auto;
+    display: block;
+}
+
+.hero .hero-text{
+    display: inline-flex;
+    flex-direction: column;
+    z-index: 1;
+    position: absolute;
+    top: 10%; 
+}
+
+.hero .hero-text .hero-title{
+    font-size: 20rem;
+}
+
+.hero .hero-text .hero-subtitle{
+    font-size: 3rem;
+    text-align: right;
+    margin-top: -5rem;
+}
+
+.hero-title, .hero-subtitle{
+    margin: 0;
+    margin-block-start: 0em;
+    margin-block-end: 0em;
+}
+
+/* menyimpan konten */
+
+/* card */
+.card-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100svh;
+    gap: 20px;
+    max-width: 100%;
+    height: 80%;
+    margin: 0 auto;
+    padding: 5%;
+}
+
+.card-link {
+    display: block;
+    width: 20%;
+    height: 600px;
+    text-decoration: none;
+}
+
+
+.card{
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    
+}
+
+.card-content{
+    display: flex;
+    flex-direction: column;
+    padding: 20px 10px 0px 10px;
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px 5% 0px 5%;
+}
+
+.card-content .img1{
+    width: 280px;
+    height: auto;
+    max-width: none;
+    margin-top: 40px;
+}
+
+.card-content .card-text{
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-content .card-text h1{
+    text-align: center;
+    font-size: 20rem;
+    display: block;
+    color: white;
+    margin-block-start: 0;
+    margin-block-end: 0;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    line-height: 0.7;
+
+}
+
+.card-hover {
+    position: absolute;
+    inset: 0;
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.card:hover .card-hover {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.card:hover .card-content{
+    opacity: 0;
+}
+
+
+.first-card{
+    background-color: #FDC560;
+}
+
+.second-card{
+    background-color: #7CBAEB;
+}
+
+.third-card{
+    background-color: #80B364;
+}
+
+.fourth-card{
+    background-color: #E35E45;
+}
+
+.fifth-card{
+    background-color: #3A5141;
+}
+
+@media (max-width:1280px) {
+    .hero .hero-text .hero-title{
+        font-size: 17rem;
+    }
+
+    .hero .hero-text .hero-subtitle{
+        font-size: 2rem;
+        text-align: right;
+        margin-top: -3rem;
+    }
+
+}
+
+
+@media (max-width:1070px) {
+    .hero .hero-text{
+        top: 16%; 
+    }
+
+    .hero .hero-text .hero-title{
+        font-size: 14rem;
+    }
+
+    .hero .hero-text .hero-subtitle{
+        font-size: 2rem;
+        text-align: right;
+        margin-top: -3rem;
+    }
+
+}
+
+@media (max-width:870px) {
+    .hero .hero-text{
+        top: 20%; 
+    }
+
+    .hero .hero-text .hero-title{
+        font-size: 12rem;
+    }
+
+    .hero .hero-text .hero-subtitle{
+        font-size: 1.4rem;
+        text-align: right;
+        margin-top: -2rem;
+    }
+
+    .hero .hero-image img{
+        height: 500px;
+        width: auto;
+        display: block;
+    }
+}
+
+@media (max-width:700px) {
+    .hero .hero-text{
+        top: 21%; 
+    }
+
+    .hero .hero-text .hero-title{
+        font-size: 10rem;
+    }
+
+    .hero .hero-text .hero-subtitle{
+        font-size: 1.2rem;
+        text-align: right;
+        margin-top: -2rem;
+    }
+
+    .hero .hero-image img{
+        height: 500px;
+        width: auto;
+        display: block;
+    }
+}
+
+@media (max-width:620px) {
+    .hero .hero-text{
+        top: 21%; 
+    }
+
+    .hero .hero-text .hero-title{
+        font-size: 8rem;
+    }
+
+    .hero .hero-text .hero-subtitle{
+        font-size: 1.2rem;
+        text-align: right;
+        margin-top: -2rem;
+    }
+
+    .hero .hero-image img{
+        height: 500px;
+        width: auto;
+        display: block;
+    }
+}
+
+@media (max-width:488px) {
+    .hero .hero-text{
+        top: 21%; 
+    }
+
+    .hero .hero-text .hero-title{
+        font-size: 6.5rem;
+    }
+
+    .hero .hero-text .hero-subtitle{
+        font-size: 1.2rem;
+        text-align: right;
+        margin-top: -1.3rem;
+    }
+
+    .hero .hero-image img{
+        height: 500px;
+        width: auto;
+        display: block;
+    }
+}
+
+
+@media (max-width:398px) {
+    .hero .hero-text{
+        top: 21%; 
+    }
+
+    .hero .hero-text .hero-title{
+        font-size: 5.5rem;
+    }
+
+    .hero .hero-text .hero-subtitle{
+        font-size: 1rem;
+        text-align: right;
+        margin-top: -1rem;
+    }
+
+    .hero .hero-image img{
+        height: 450px;
+        width: auto;
+        display: block;
+    }
+}
+
+@media (max-width:398px) {
+    .hero .hero-text{
+        top: 21%; 
+    }
+
+    .hero .hero-text .hero-title{
+        font-size: 5rem;
+    }
+
+    .hero .hero-text .hero-subtitle{
+        font-size: 1rem;
+        text-align: right;
+        margin-top: -1rem;
+    }
+
+    .hero .hero-image img{
+        height: 420px;
+        width: auto;
+        display: block;
+    }
+}

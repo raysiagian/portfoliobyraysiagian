@@ -1,0 +1,217 @@
+html{
+    font-size: 100%;
+}
+
+body{
+    margin: 0;
+}
+
+h1, h3{
+    margin: 0;
+}
+
+
+.home-header{
+    height: 72px;
+    position: fixed;
+    background-color: transparent;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.home-header .home-nav{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-header .home-nav ul{
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    list-style-type: none;
+    margin: 0px;
+    padding-inline-start: 0px;
+}
+
+.home-header .scrolled{
+    background-color: white;
+}
+
+.hero{
+    display: flex;
+    position: relative;
+    justify-content: center;
+    min-height: 100svh;
+    background-color: #F8BF0F;
+    overflow: hidden;
+}
+
+.hero .hero-image{
+    padding-bottom: 0px;
+    margin-bottom: 0;
+    z-index: 50;
+    position: absolute;
+    bottom: 0;
+}
+
+.hero .hero-image img{
+    height: 500px;
+    width: auto;
+    display: block;
+}
+
+.hero .hero-text{
+    display: inline-flex;
+    flex-direction: column;
+    z-index: 1;
+    position: absolute;
+    top: 10%; 
+}
+
+.hero .hero-text .hero-title{
+    font-size: 20rem;
+}
+
+.hero .hero-text .hero-subtitle{
+    font-size: 3rem;
+    text-align: right;
+    margin-top: -5rem;
+}
+
+.hero-title, .hero-subtitle{
+    margin: 0;
+    margin-block-start: 0em;
+    margin-block-end: 0em;
+}
+
+@media (max-width:1280px) {
+    .hero .hero-text .hero-title{
+        font-size: 17rem;
+    }
+
+    .hero .hero-text .hero-subtitle{
+        font-size: 2rem;
+        text-align: right;
+        margin-top: -3rem;
+    }
+
+}
+
+
+@media (max-width:1070px) {
+    .hero .hero-text{
+        top: 16%; 
+    }
+
+    .hero .hero-text .hero-title{
+        font-size: 14rem;
+    }
+
+    .hero .hero-text .hero-subtitle{
+        font-size: 2rem;
+        text-align: right;
+        margin-top: -3rem;
+    }
+
+}
+
+@media (max-width:870px) {
+    .hero .hero-text{
+        top: 20%; 
+    }
+
+    .hero .hero-text .hero-title{
+        font-size: 12rem;
+    }
+
+    .hero .hero-text .hero-subtitle{
+        font-size: 1.4rem;
+        text-align: right;
+        margin-top: -2rem;
+    }
+
+    .hero .hero-image img{
+        height: 500px;
+        width: auto;
+        display: block;
+    }
+}
+
+@media (max-width:700px) {
+    .hero .hero-text{
+        top: 21%; 
+    }
+
+    .hero .hero-text .hero-title{
+        font-size: 10rem;
+    }
+
+    .hero .hero-text .hero-subtitle{
+        font-size: 1.2rem;
+        text-align: right;
+        margin-top: -2rem;
+    }
+
+    .hero .hero-image img{
+        height: 500px;
+        width: auto;
+        display: block;
+    }
+}
+
+@media (max-width:620px) {
+    .hero .hero-text{
+        top: 21%; 
+    }
+
+    .hero .hero-text .hero-title{
+        font-size: 8rem;
+    }
+
+    .hero .hero-text .hero-subtitle{
+        font-size: 1.2rem;
+        text-align: right;
+        margin-top: -2rem;
+    }
+
+    .hero .hero-image img{
+        height: 510px;
+        width: auto;
+        display: block;
+    }
+}
+
+
+
+/* 
+
+*/
+
+/* .card-hover {
+    position: absolute;
+    inset: 0;
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.card:hover .card-hover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+} 
+
+*/
