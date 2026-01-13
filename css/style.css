@@ -100,87 +100,112 @@ h1, h3{
 /* menyimpan konten */
 
 /* card */
+
 .card-container {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    min-height: 100svh;
     gap: 20px;
-    max-width: 100%;
-    height: 80%;
-    margin: 0 auto;
     padding: 5%;
+    min-height: 100vh;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
 }
+
 
 .card-link {
     display: block;
-    width: 20%;
-    height: 600px;
+    width: calc(20% - 16px);
+    /* height: 600px; */
+    height: 100%;
     text-decoration: none;
+    min-width: 280px;
 }
 
-
-.card{
+.card {
     width: 100%;
     height: 100%;
     position: relative;
     overflow: hidden;
-    
+    border-radius: 12px;
+    transition: transform 0.3s ease;
 }
 
-.card-content{
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-content {
     display: flex;
     flex-direction: column;
-    padding: 20px 10px 0px 10px;
     position: relative;
     height: 100%;
-    display: flex;
-    flex-direction: column;
+    width: 100%;
     align-items: center;
-    padding: 0px 5% 0px 5%;
+    justify-content: space-between;
+    padding: 30px 20px;
+    box-sizing: border-box;
 }
 
-.card-content .img1{
-    width: 280px;
-    height: auto;
-    max-width: none;
-    margin-top: 40px;
-}
-
-.card-content .card-text{
-    position: absolute;
-    bottom: 0;
+.card-image {
     display: flex;
     justify-content: center;
     align-items: center;
+    width: 100%;
+    height: auto;
+    flex: 1;
+    margin: 0;
 }
 
-.card-content .card-text h1{
-    text-align: center;
-    font-size: 20rem;
+.card-image .img1 {
+    width: 100%;
+    height: auto;
+    max-width: 280px;
+    max-height: 280px;
+    object-fit: contain;
     display: block;
-    color: white;
-    margin-block-start: 0;
-    margin-block-end: 0;
-    margin-inline-start: 0px;
-    margin-inline-end: 0px;
-    line-height: 0.7;
+    transition: transform 0.3s ease;
+}
 
+.card:hover .card-image .img1 {
+    transform: scale(1.05);
+}
+
+.card-text {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.card-text .p1 {
+    text-align: left;
+    font-size: 5rem;
+    color: white;
+    margin: 0;
+    line-height: 0.85;
+    width: 100%;
+    display: block;
 }
 
 .card-hover {
     position: absolute;
     inset: 0;
     color: white;
-
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 20px;
-
+    padding: 30px;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.3s ease;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(5px);
+    text-align: center;
 }
 
 .card:hover .card-hover {
@@ -188,29 +213,52 @@ h1, h3{
     pointer-events: auto;
 }
 
-.card:hover .card-content{
-    opacity: 0;
+.card:hover .card-content {
+    opacity: 0.2;
+    transition: opacity 0.3s ease;
 }
 
-
-.first-card{
+.first-card {
     background-color: #FDC560;
 }
 
-.second-card{
+.second-card {
     background-color: #7CBAEB;
 }
 
-.third-card{
+.third-card {
     background-color: #80B364;
 }
 
-.fourth-card{
+.fourth-card {
     background-color: #E35E45;
 }
 
-.fifth-card{
+.fifth-card {
     background-color: #3A5141;
+}
+
+
+/* dekstop large */
+@media (min-width: 1300px) {
+    .card-container {
+        justify-content: center;
+    }
+    
+    .card-link {
+        width: calc(20% - 16px);
+        min-width: 220px;
+        height: 550px;
+    }
+    
+    .card-image .img1 {
+        max-width: 220px;
+        max-height: 220px;
+    }
+    
+    .card-text .p1 {
+        font-size: 4.5rem;
+    }
 }
 
 @media (max-width:1280px) {
@@ -225,7 +273,6 @@ h1, h3{
     }
 
 }
-
 
 @media (max-width:1070px) {
     .hero .hero-text{
@@ -242,6 +289,48 @@ h1, h3{
         margin-top: -3rem;
     }
 
+}
+
+
+
+/* Desktop Medium */
+@media (min-width: 1100px) and (max-width: 1299px) {
+    .card-link {
+        width: calc(25% - 16px);
+        min-width: 200px;
+        height: 500px;
+    }
+    
+    .card-image .img1 {
+        max-width: 200px;
+        max-height: 200px;
+    }
+    
+    .card-text .p1 {
+        font-size: 4rem;
+    }
+}
+
+/* Tablet Landscape / Small Desktop */
+@media (min-width: 900px) and (max-width: 1099px) {
+    .card-link {
+        width: calc(33.333% - 16px);
+        min-width: 250px;
+        height: 500px;
+    }
+    
+    .card-container {
+        justify-content: center;
+    }
+    
+    .card-image .img1 {
+        max-width: 220px;
+        max-height: 220px;
+    }
+    
+    .card-text .p1 {
+        font-size: 4rem;
+    }
 }
 
 @media (max-width:870px) {
@@ -265,6 +354,185 @@ h1, h3{
         display: block;
     }
 }
+
+
+/* Tablet Portrait */
+
+@media (max-width:899px) {
+
+    .card-container{
+        flex-direction: column;
+        padding-top: 20px;
+        min-height: auto;
+    }
+
+    .card-link{
+        display: block;
+        width: 100%;
+        flex: 1;
+        text-decoration: none;
+        height: 350px;
+    }
+
+    .card{
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        justify-content: start;
+        align-items: center;
+        display: flex;
+    }
+
+    .card-content{
+        display: flex;
+        flex-direction: row;
+    }
+
+    .card-image {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%; /* Tambahkan ini */
+        min-height: 200px; /* Minimal height */
+    }
+
+    /* PERBAIKAN: Atur gambar dengan properti yang tepat */
+    .card-image .img1 {
+        display: block;
+        width: auto; /* Ubah dari 100% */
+        height: auto; /* Ubah dari 100% */
+        max-width: 100%;
+        max-height: 250px; /* Atur max-height yang reasonable */
+        object-fit: contain; /* Ubah dari cover ke contain */
+    }
+    .card-text{
+        order: 2;
+        width: 100%;
+        justify-content: left;
+        align-items: start;
+    }
+
+    .card-image,.card-text {
+        min-width: 0;
+    }
+
+
+    .card-content .card-text .p1{
+        font-size: 5rem;
+        color: white;
+    } .card-image {
+        order: 1;
+        flex: 1;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+    }
+    
+    .card-text {
+        order: 2;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 0;
+        padding-top: 0;
+        height: 100%;
+    }
+    
+    .card-image .img1 {
+        width: 100%;
+        height: auto;
+        max-width: 180px;
+        max-height: 180px;
+        margin: 0;
+    }
+    
+    .card-text .p1 {
+        font-size: clamp(3rem, 8vw, 4.5rem);
+        text-align: center;
+        line-height: 0.85;
+        width: 100%;
+    }
+}
+
+
+/* MOBILE LAYOUT - ROW DIRECTION */
+@media (max-width: 767px) {
+    .card-container {
+        flex-direction: column;
+        /* padding: 40px 20px; */
+        min-height: auto;
+        gap: 25px;
+        /* width: 100%; */
+    }
+    
+    .card-link {
+        width: 100%;
+        height: 350px;
+        /* max-width: 500px; */
+        min-width: unset;
+    }
+    
+    .card {
+        width: 100%;
+        height: 100%;
+    }
+    
+    /* PERUBAHAN UTAMA: Card content menjadi ROW untuk alignment yang tepat */
+    .card-content {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 25px;
+        gap: 20px;
+    }
+    
+    .card-image {
+        order: 1;
+        flex: 1;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+    }
+    
+    .card-text {
+        order: 2;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 0;
+        padding-top: 0;
+        height: 100%;
+    }
+    
+    .card-image .img1 {
+        width: 100%;
+        height: auto;
+        max-width: 180px;
+        max-height: 180px;
+        margin: 0;
+    }
+    
+    .card-text .p1 {
+        font-size: clamp(3rem, 8vw, 4.5rem);
+        text-align: center;
+        line-height: 0.85;
+        width: 100%;
+    }
+    
+    .card-hover {
+        padding: 20px;
+        font-size: 0.9rem;
+    }
+}
+
 
 @media (max-width:700px) {
     .hero .hero-text{
@@ -374,5 +642,100 @@ h1, h3{
         height: 420px;
         width: auto;
         display: block;
+    }
+}
+
+
+/* Mobile Small */
+@media (max-width: 600px) {
+    .card-container {
+        padding: 30px 15px;
+        gap: 20px;
+    }
+    
+    .card-link {
+        height: 320px;
+    }
+    
+    .card-content {
+        padding: 20px;
+        gap: 15px;
+    }
+    
+    .card-image .img1 {
+        max-width: 150px;
+        max-height: 150px;
+    }
+    
+    .card-text .p1 {
+        font-size: clamp(2.5rem, 7vw, 3.5rem);
+    }
+    
+    .hero .hero-image img {
+        height: 400px;
+    }
+}
+
+/* Mobile Extra Small */
+@media (max-width: 480px) {
+    .card-link {
+        height: 280px;
+    }
+    
+    .card-content {
+        padding: 15px;
+        gap: 10px;
+    }
+    
+    .card-image .img1 {
+        max-width: 130px;
+        max-height: 130px;
+    }
+    
+    .card-text .p1 {
+        font-size: clamp(2.2rem, 6vw, 3rem);
+        line-height: 0.8;
+    }
+    
+    .card-hover h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+    
+    .card-hover p {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+    
+    .hero .hero-image img {
+        height: 350px;
+    }
+    
+    .hero .hero-text .hero-title {
+        font-size: clamp(4rem, 12vw, 7rem);
+    }
+    
+    .hero .hero-text .hero-subtitle {
+        font-size: 1.1rem;
+    }
+}
+
+/* Mobile Very Small */
+@media (max-width: 360px) {
+    .card-link {
+        height: 250px;
+    }
+    
+    .card-content {
+        padding: 12px;
+    }
+    
+    .card-image .img1 {
+        max-width: 110px;
+        max-height: 110px;
+    }
+    
+    .card-text .p1 {
+        font-size: clamp(2rem, 5vw, 2.5rem);
     }
 }
